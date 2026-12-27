@@ -6,32 +6,40 @@
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
 
     <meta name="robots" content="index, follow" />
-    <meta property="description" content="Try CrazyDrawing exersize, overcome creative blocks and get into the mood of generating new ideas." />
+    <meta property="description" content="Try crazydraw exersize, overcome creative blocks and get into the mood of generating new ideas." />
 
-    <meta property="og:title" content="Connect to your inner child with CrazyDrawing!" />
-    <meta property="og:description" content="Try CrazyDrawing exersize, overcome creative blocks and get into the mood of generating new ideas." />
-    <meta property="og:image" content="https://crazydrawing.space/img/Logo_CD.png"/>
+    <meta property="og:title" content="Connect to your inner child with crazydraw!" />
+    <meta property="og:description" content="Try crazydraw exersize, overcome creative blocks and get into the mood of generating new ideas." />
+    <meta property="og:image" content="https://crazydraw.app/img/Logo_CD.png"/>
 
-    <title>CrazyDrawing - A fun exercise for getting out of creative blocks. Helps to get into the process of making new and unusual ideas.</title>
+    <title>crazydraw - A fun exercise for getting out of creative blocks. Helps to get into the process of making new and unusual ideas.</title>
     <link href="/css/general.css" rel="stylesheet" type="text/css">
     <link href="/css/main.css" rel="stylesheet" type="text/css">
-    <link href='http://fonts.googleapis.com/css?family=Roboto:400,100,300,500,700&subset=latin,cyrillic-ext,cyrillic' rel='stylesheet' type='text/css'>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+
 
     <link rel="shortcut icon"  href="/img/favicon.png" type="image/x-icon"/>
     <script type="text/javascript">
         LANG = 'EN';
     </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.getElementById("current-year").textContent = new Date().getFullYear();
+        });
+    </script>
 </head>
 <body>
     <div id="main-container">
-        <div id="circles-container">
-            <div id="red-circle"></div>
-            <div id="green-circle"></div>
-            <div id="purple-circle"></div>
-            <div id="yellow-circle"></div>
+        <div id="circles-container" aria-hidden="true">
+            <div id="red-circle" class="bubble"></div>
+            <div id="green-circle" class="bubble"></div>
+            <div id="purple-circle" class="bubble"></div>
+            <div id="yellow-circle" class="bubble"></div>
         </div>
         <div id="text-wrap">
-            <div id="logo">CrazyDrawing</div>
+            <div id="logo">crazydraw</div>
 
             <div id="description">This is a fun exercise to get rid of creative blocks and start generating new ideas.</div>
 
@@ -44,14 +52,17 @@
                 <a style="margin-left: 20px; padding-left: 1.4em; padding-right: 1.4em;" href="exercise?p=a&random">Draw random phrases</a>
             </div>
 
-            <div id="tips">Exercise every day. Get your friends to join. Take photos of your best drawings and share in Instagram with tag <a href="https://instagram.com/explore/tags/crazydrawing/" target="_blank" style="color: #D0021B;">#crazydrawing</a></div>
+            <!-- <div id="tips">Exercise every day. Get your friends to join. Take photos of your best drawings and share in Instagram with tag <a href="https://instagram.com/explore/tags/crazydraw/" target="_blank" style="color: #D0021B;">#crazydraw</a></div> -->
 
         </div>
         <div id="footer" style="text-align: left; left: 6.2em;">
-            <a href="contacts" id="contact-link">© CrazyDrawing 2022</a>
+            <a href="contacts" id="contact-link">© crazydraw <span id="current-year"></span></a>
             &nbsp;&nbsp;&nbsp;&nbsp;
-            Instagram: <a href="https://instagram.com/explore/tags/crazydrawing/" target="_blank" style="color: #D0021B;">#crazydrawing</a>
+            instagram: <a href="https://instagram.com/explore/tags/crazydraw/" target="_blank" style="color: #D0021B;">#crazydraw</a>
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            switch to: <a href="/ru" style="color: #D0021B;">russian</a>
         </div>
     </div>
+    <script src="/js/BubbleAnimation.js"></script>
 </body>
 </html>

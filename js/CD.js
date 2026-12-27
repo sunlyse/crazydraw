@@ -48,6 +48,7 @@ var CD = {
         var phrase = this._random_phrase();
         $('#phrased').html(phrase);
         $('#grid li').removeClass('complete');
+        $('#current-year').html(new Date().getFullYear());
 
         FireEvent(new CD_PhraseInited({phrase: phrase}));
     }
@@ -108,14 +109,25 @@ var CD = {
         CatchEvent(CD_PhraseInited, CD_PhraseChanged, CD_PhraseUpdated);
 
         var _this = this;
+        var _drawTimeStart = Date.now();
+        var phraseLine = document.getElementById('phrase-line');
+        var drawFrame;
 
-        var _drawTimeStart = new Date;
+        window.cancelAnimationFrame(this._drawTimer);
+        phraseLine.style.width = '0%';
 
-        clearInterval(this._drawTimer);
+        drawFrame = function() {
+            var progress = Math.min((Date.now() - _drawTimeStart) / _this._phraseInterval, 1);
+            phraseLine.style.width = progress * 100 + '%';
 
-        this._drawTimer = setInterval(function() {
-            $('#phrase-line').css('width', 100 * (new Date - _drawTimeStart) / _this._phraseInterval + '%') ;
-        }, 250);
+            if (progress < 1) {
+                _this._drawTimer = window.requestAnimationFrame(drawFrame);
+            } else {
+                _this._drawTimer = false;
+            }
+        };
+
+        this._drawTimer = window.requestAnimationFrame(drawFrame);
     }
     , endDrawTimer: function() {
         CatchEvent(CD_Controls_PauseClick);
